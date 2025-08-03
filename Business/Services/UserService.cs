@@ -17,6 +17,20 @@ namespace Business.Services
             _mapper = mapper;
         }
 
+        public async Task<UserDto?> LoginAsync(string email, string password)
+        {
+            // Null dönebilecek FindAsync kullanýlýyor
+            var user = await _userRepository.FindAsync(u => u.Email == email
+                                                         && u.Password == password
+                                                         && u.IsActive);
+
+            if (user == null)
+                return null;
+
+            return _mapper.Map<UserDto>(user);
+        }
+
+
         public async Task<List<UserDto>> GetAllAsync()
         {
             var users = await _userRepository.GetAllAsync();

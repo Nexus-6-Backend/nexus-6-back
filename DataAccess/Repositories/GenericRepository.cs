@@ -36,6 +36,12 @@ namespace DataAccess.Repositories
                 : await _dbSet.Where(filter).ToListAsync();
         }
 
+        public async Task<T?> FindAsync(Expression<Func<T, bool>> filter)
+        {
+            return await _dbSet.FirstOrDefaultAsync(filter);
+        }
+
+
         public async Task<T> GetAsync(Expression<Func<T, bool>> filter)
         {
             return await _dbSet.FirstOrDefaultAsync(filter) ?? throw new InvalidOperationException("Entity not found");

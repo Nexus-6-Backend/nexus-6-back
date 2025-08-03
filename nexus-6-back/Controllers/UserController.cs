@@ -15,6 +15,18 @@ namespace nexus_6_back.Controllers
             _userService = userService;
         }
 
+        [HttpPost("login")]
+        public async Task<ActionResult<UserDto>> Login([FromBody] LoginDto loginDto)
+        {
+            var user = await _userService.LoginAsync(loginDto.Email, loginDto.Password);
+
+            if (user == null)
+                return Unauthorized("E-posta veya þifre hatalý!");
+
+            return Ok(user);
+        }
+
+
         [HttpGet]
         public async Task<ActionResult<List<UserDto>>> GetAll()
         {
